@@ -143,7 +143,7 @@ m1 <- clean |>
     formula = support ~ defn + issue + female + familiar + risks + benefits + MCself +
       defn:issue + defn:familiar + issue:familiar
       )
-m1 |> summ()
+m1 |> summ(center = TRUE)
 
 export_summs(m0r, m0b, m1,
              model.names = c("Risks", "Benefits", "Support"),
