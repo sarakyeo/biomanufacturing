@@ -108,14 +108,17 @@ clean <- clean |>
         mutate(MCother = case_when(
                 Q26 == Q26 ~ Q26c,
                 Q41 == Q41 ~ Q41c,
-                Q56 == Q55 ~ Q56c,
+                Q56 == Q56 ~ Q56c,
                 Q71 == Q71 ~ Q71c
         ))
 clean |> freq(MCother)
 
 clean |>
         select(MCother, defn) |>
-        t_test(MCother ~ defn, detailed = TRUE)
+        group_by() |> 
+        t_test(MCother ~ defn)
+#   .y.     group1 group2     n1    n2 statistic    df      p
+# 1 MCother simple complex   597   592     -1.78 1186. 0.0747
 
 clean |>
         select(MCother, defn) |>
