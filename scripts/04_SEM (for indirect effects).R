@@ -94,7 +94,7 @@ fit_B <- sem(model_B, data = d, se = "bootstrap", bootstrap = 10000)
 pe <- parameterEstimates(fit_B, boot.ci.type = "perc", level = 0.95)
 table2_B <- pe[pe$op == ":=", c("label", "est", "se", "ci.lower", "ci.upper")]
 print(table2_B)
-write.csv(table2_B, "table2_interaction.csv", row.names = FALSE) # put this in Word doc for Mike
+write.csv(table2_B, here::here("outputs", "table2_interaction.csv"), row.names = FALSE) # put this in Word doc for Mike
 
 # Path coefficients and R-squared, to check against Table 1
 summary(fit_B, rsquare = TRUE) 

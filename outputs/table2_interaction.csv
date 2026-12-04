@@ -1,5 +1,5 @@
-,Effect,SE,ci.lower,ci.upper
-Defition (complex),0.002,0.005,-0.009,0.014
-Issue (makeup),0.001,0.003,-0.005,0.008
-Defition (complex),-0.069,0.087,-0.236,0.104
-Issue (makeup),0.017,0.083,-0.145,0.180
+,,Effect,SE,ci.lower,ci.upper
+Perceived risks,Defition (complex),0.002,0.005,-0.009,0.014
+,Issue (makeup),0.001,0.003,-0.005,0.008
+Perceived benefits,Defition (complex),-0.069,0.087,-0.236,0.104
+,Issue (makeup),0.017,0.083,-0.145,0.180
