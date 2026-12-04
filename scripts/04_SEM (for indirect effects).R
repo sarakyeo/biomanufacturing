@@ -65,7 +65,10 @@ d |> freq(risks)
 d |> freq(benefits)
 
 #   support    average of the three support items, 1-7
+d |> freq(support)
+
 # Code nonresponse as NA (not blank, text, or values such as -99).
+
 # lavaan drops incomplete cases by default; the manuscript reports N = 1179.
 
 ## 2. Model B: with Definition x Issue -------------------------------------
@@ -73,7 +76,7 @@ model_B <- '
   risks    ~ a1*ndefn + a2*nissue + a3*dxi + nfemale + familiar + MCself
   benefits ~ d1*ndefn + d2*nissue + d3*dxi + nfemale + familiar + MCself
   support ~ b1*risks + b2*benefits + ndefn + nissue + dxi +
-            female + familiar + MCself
+            nfemale + familiar + MCself
   risks ~~ benefits
 
   # Indirect effects of definition (fabrics) and issue (simple definition)
@@ -84,6 +87,8 @@ model_B <- '
 '
 set.seed(20261204)
 fit_B <- sem(model_B, data = d, se = "bootstrap", bootstrap = 10000)
+# note that 10000 bootstrap samples took a substantial amount of time (maybe 10 min)
+# might want to go with 5000 next time...
 
 # Percentile 95% CIs; keep only the indirect effects for Table 2
 pe <- parameterEstimates(fit_B, boot.ci.type = "perc", level = 0.95)
@@ -92,4 +97,5 @@ print(table2_B)
 write.csv(table2_B, "table2_interaction.csv", row.names = FALSE) # put this in Word doc for Mike
 
 # Path coefficients and R-squared, to check against Table 1
-summary(fit_B, rsquare = TRUE)
+summary(fit_B, rsquare = TRUE) 
+# checked coefficients and they are accurate
