@@ -1,5 +1,4 @@
 # Load packages ------------------------------
-
 library(tidyverse)
 library(weights)
 library(rstatix)
@@ -46,7 +45,12 @@ data |>
 # I will just check the randomization
 
 # Read data into R -----
-biomade <- readxl::read_excel(here::here("data", "waste-type_BioMADE-data_soft-launch.xlsx"))
+biomade <- readxl::read_excel(
+  here::here(
+    "data",
+    "waste-type_BioMADE-data_soft-launch.xlsx"
+  )
+)
 
 biomade <- biomade[-c(1, 1), ] # remove first row
 
@@ -131,3 +135,115 @@ biomade |>
   freq()
 
 # Create experimental conditions -----
+biomade |> freq(`Q210_Page Submit`)
+biomade |> freq(`Q29_Page Submit`)
+biomade |> freq(`Q31_Page Submit`)
+biomade |> freq(`Q33_Page Submit`)
+biomade |> freq(`Q35_Page Submit`)
+biomade |> freq(`Q37_Page Submit`)
+
+biomade <- biomade |> 
+  mutate(
+    stim = case_when(
+      `Q210_Page Submit` == `Q210_Page Submit` ~ "beer",
+      `Q29_Page Submit` == `Q29_Page Submit` ~ "fuel",
+      `Q31_Page Submit` == `Q31_Page Submit` ~ "food container",
+      `Q33_Page Submit` == `Q33_Page Submit` ~ "pharma - weight loss",
+      `Q35_Page Submit` == `Q35_Page Submit` ~ "pharma - cancer drugs",
+      `Q37_Page Submit` == `Q37_Page Submit` ~ "pharma - antibiotics"
+    )
+  )
+biomade |> freq(stim)
+
+# Check randomization of demographics by stim -----
+## Age -----
+biomade |> 
+  select(age, stim) |> 
+  na.omit() |> 
+  anova_test(age ~ stim) # ns
+
+## Gender -----
+biomade |> 
+  select(female, stim) |> 
+  na.omit() |> 
+  table() |> 
+  chisq.test() # ns
+
+## Hispanic (Q9) -----
+biomade |> 
+  select(Q9, stim) |> 
+  na.omit() |>
+  table() |> 
+  chisq.test() # ns
+
+## Race -----
+biomade |> 
+  select(white, stim) |> 
+  na.omit() |>
+  table() |> 
+  chisq.test() # ns
+
+## Education -----
+biomade |> 
+  select(educ, stim) |> 
+  na.omit() |>
+  table() |> 
+  chisq.test() # ns
+
+## Income -----
+biomade |> 
+  select(income, stim) |> 
+  na.omit() |> 
+  table() |> 
+  chisq.test() # ns
+
+# Check randomization to DV sets -----
+biomade <- biomade |> 
+  mutate(
+    DVset = case_when(
+      Q42_1 == Q42_1 ~ "DVset 1",
+      Q43_1 == Q43_1 ~ "DVset 2"
+    )
+  )
+biomade |> freq(DVset)
+
+## Age -----
+biomade |> 
+  select(age, DVset) |> 
+  t_test(age ~ DVset) # ns
+
+## Gender -----
+biomade |> 
+  select(female, DVset) |> 
+  na.omit() |> 
+  table() |> 
+  chisq.test() # ns
+
+## Hispanic (Q9) -----
+biomade |> 
+  select(Q9, DVset) |> 
+  na.omit() |>
+  table() |> 
+  chisq.test() # ns
+
+## Race -----
+biomade |> 
+  select(white, DVset) |> 
+  na.omit() |>
+  table() |> 
+  chisq.test() # ns
+
+## Education -----
+biomade |> 
+  select(educ, DVset) |> 
+  na.omit() |>
+  table() |> 
+  chisq.test() # ns
+
+## Income -----
+biomade |> 
+  select(income, DVset) |> 
+  na.omit() |> 
+  table() |> 
+  chisq.test() # ns
+
