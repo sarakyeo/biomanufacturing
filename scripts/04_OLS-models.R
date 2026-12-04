@@ -224,12 +224,12 @@ export_summs(m0r, m0b, m1,
              coefs = c("(Intercept)" = "(Intercept)",
                        "Definition manipulation (complex)" = "defncomplex",
                        "Issue manipulation (makeup)" = "issuemakeup",
+                        "Definition × Issue" = "defncomplex:issuemakeup",
                        "Gender (female)" = "femalefemale",
                        "Perceived familiarity" = "familiar",
                        "Perceived difficulty" = "MCself",
                        "Perceived risks" = "risks",
-                       "Perceived benefits" = "benefits",
-                       "Definition × Issue" = "defncomplex:issuemakeup"
+                       "Perceived benefits" = "benefits"
                       ))|> 
         set_all_padding(0) |> 
         set_label("tab:OLS-model_4-Dec") |> 
@@ -237,3 +237,5 @@ export_summs(m0r, m0b, m1,
         set_font_size(11) |> 
         print_latex() |> 
         capture.output(file = here::here("outputs", "tab-OLS-model_4-Dec.tex"))
+
+# 4-Dec-26: Send Mike this table to replace Table 1.
