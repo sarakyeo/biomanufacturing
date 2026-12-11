@@ -17,6 +17,7 @@ library(tidyLPA)
 library(factoextra)
 library(FactoClass)
 
+options(mc.cores = 1)
 
 # Functions ----------------
 var_recode <- function(vars, data) {
@@ -42,21 +43,20 @@ data |>
 # Note that we can check on the quotas that were set here:
 # https://humutah.co1.qualtrics.com/public-quotas?SID=SV_5p9psOlIfGsvhgW
 
-# I will just check the randomization
-
 # Read data into R -----
 biomade <- readxl::read_excel(
   here::here(
     "data",
-    "waste-type_BioMADE-data_soft-launch.xlsx"
+    "BioMADE-waste-type_data_10-Dec-26.xlsx"
   )
 )
+# 1006 rows, 172 cols
 
-biomade <- biomade[-c(1, 1), ] # remove first row
+biomade <- biomade[-c(1, 1), ] # remove first row = 1005 rows, 172 cols
 
 # Check Consent and US residency -----
-biomade |> freq(Q2) # 47 consented, 2 did not
-biomade |> freq(Q3) # 47 live in the US
+biomade |> freq(Q2) # 1005 consented
+biomade |> freq(Q3) # 1005 live in the US
 
 # Demographic variables -----
 ## Age -----
@@ -69,10 +69,10 @@ biomade <- biomade |>
     age = 2026 - yob
   )
 biomade |> freq(age)
-biomade |> descr(age) # M = 52.9, SD = 19.0
+biomade |> descr(age) # M = 48.4, SD = 18.0
 
 ## Gender -----
-biomade |> freq(Q8) # 23 female, 24 male
+biomade |> freq(Q8) # 515 female, 486 male
 biomade <- biomade |> 
   mutate(
     female = case_when(
@@ -80,10 +80,10 @@ biomade <- biomade |>
       Q8 == "Male" ~ "not female"
     )
   )
-biomade |> freq(female)
+biomade |> freq(female) # 51.5% female
 
 ## Hispanic -----
-biomade |> freq(Q9) # 42 Hispanic, 5 not Hispanic
+biomade |> freq(Q9) # 253 Hispanic, 752 not Hispanic (25.2% Hispanic)
 
 ## Race -----
 biomade |> freq(Q10)
@@ -94,7 +94,8 @@ biomade <- biomade |>
       Q10 != "White" ~ "non-White"
     )
   )
-biomade |> freq(white) # 78.7% White
+biomade |> freq(white) # 57.8% White
+# this seems like a low percentage
 
 ## Education -----
 biomade |> freq(Q11)
@@ -112,7 +113,7 @@ biomade <- biomade |>
 biomade |> 
   select(Q11, educ) |> 
   freq()
-biomade |> descr(educ) # Median: Some college
+biomade |> descr(educ) # Median: 2-year degree
 
 ## Income -----
 biomade |> freq(Q12)
@@ -134,6 +135,10 @@ biomade |>
   select(Q12, income) |> 
   freq()
 
+biomade |> 
+  group_by() |> 
+  descr(income) # Median: $50,000 to $74,999
+
 # Create experimental conditions -----
 biomade |> freq(`Q210_Page Submit`)
 biomade |> freq(`Q29_Page Submit`)
@@ -154,6 +159,7 @@ biomade <- biomade |>
     )
   )
 biomade |> freq(stim)
+# the fuel stimulus is quite low (157 vs. others hovering around 170)
 
 # Check randomization of demographics by stim -----
 ## Age -----
@@ -167,9 +173,10 @@ biomade |>
   select(female, stim) |> 
   na.omit() |> 
   table() |> 
-  chisq.test() # ns
+  chisq.test() # X-squared = 13.592, df = 5, p-value = 0.01842
 
 ## Hispanic (Q9) -----
+
 biomade |> 
   select(Q9, stim) |> 
   na.omit() |>
