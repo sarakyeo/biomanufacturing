@@ -136,7 +136,6 @@ biomade |>
   freq()
 
 biomade |> 
-  group_by() |> 
   descr(income) # Median: $50,000 to $74,999
 
 # Create experimental conditions -----
